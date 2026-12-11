@@ -1,0 +1,20 @@
+# pr-review policy for vongohren/vongohren, written by deployments/pr-review/enroll-run when
+# vongohren@github pressed Enroll on bru's Gate page. A DEFAULT: give it this
+# repo's own require_human, context and notes in a PR. The gate reads this file
+# from the DEFAULT branch only, under the fleet floor (it-management
+# deployments/pr-review/floor.conf). Schema: deployments/pr-review/app/README.md.
+mode = "observe"          # observe: check + COMMENT review only; a person merges
+merge_method = "squash"
+settle_minutes = 5
+# wait_for_ci holds only while a check has FAILED; with no CI it holds nothing and
+# the reviewer is this repo's only check.
+wait_for_ci = true
+max_rounds = 5
+max_changed_lines = 3000
+review_minutes = 25
+require_human = []
+context = ["README.md"]
+notes = """
+Enrolled from the Gate page with the default policy: nothing here yet says what a
+merge deploys or what to be strict about. Read the context files for that.
+"""
